@@ -1,0 +1,156 @@
+.country-detail-container {
+	padding: 2rem;
+	max-width: 1200px;
+	margin: 0 auto;
+}
+
+.header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 2rem;
+	flex-wrap: wrap;
+	gap: 1rem;
+}
+
+.country-name {
+	background: #04838F;
+	color: white;
+	padding: 0.75rem 2rem;
+	border-radius: 0.5rem;
+	margin: 0;
+	font-size: 1.5rem;
+	font-weight: 500;
+}
+
+.back-button {
+	background: #04838F;
+	color: white;
+	border: none;
+	padding: 0.75rem 1.5rem;
+	border-radius: 0.5rem;
+	cursor: pointer;
+	font-size: 1rem;
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	transition: background-color 0.3s ease;
+
+	&:hover {
+		background: #036b75;
+	}
+}
+
+.back-icon {
+	font-size: 1.2rem;
+}
+
+.metrics {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+	gap: 1.5rem;
+	margin-bottom: 3rem;
+}
+
+.metric-card {
+	border: 2px solid #04838F;
+	border-radius: 0.5rem;
+	padding: 1.5rem;
+	text-align: center;
+	background: white;
+}
+
+.metric-label {
+	color: #666;
+	font-size: 0.9rem;
+	margin-bottom: 0.5rem;
+}
+
+.metric-value {
+	font-size: 2rem;
+	font-weight: bold;
+	color: #04838F;
+}
+
+.chart-container {
+	background: white;
+	border-radius: 0.5rem;
+	padding: 2rem;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+	overflow-x: auto;
+}
+
+.loading,
+.error {
+	padding: 4rem 2rem;
+	display: flex;
+	justify-content: center;
+	flex-direction: column;
+	align-items: center;
+}
+
+.loading-spinner {
+	width: 50px;
+	height: 50px;
+	border: 4px solid #f3f3f3;
+	border-top: 4px solid #04838F;
+	border-radius: 50%;
+	animation: spin 1s linear infinite;
+	margin: 0 auto 1rem;
+}
+
+@keyframes spin {
+	0% {
+		transform: rotate(0deg);
+	}
+
+	100% {
+		transform: rotate(360deg);
+	}
+}
+
+.error {
+	h2 {
+		color: #d32f2f;
+		margin-bottom: 1rem;
+	}
+
+	p {
+		color: #666;
+		margin-bottom: 2rem;
+	}
+}
+
+@media (max-width: 768px) {
+	.country-detail-container {
+		padding: 1rem;
+	}
+
+	.header {
+		flex-direction: column;
+		align-items: stretch;
+		text-align: center;
+	}
+
+	.country-name {
+		font-size: 1.25rem;
+	}
+
+	.metrics {
+		grid-template-columns: 1fr;
+		gap: 1rem;
+	}
+
+	.metric-card {
+		padding: 1rem;
+	}
+
+	.metric-value {
+		font-size: 1.5rem;
+	}
+
+	.chart-container {
+		padding: 1rem;
+		overflow-x: auto;
+	}
+}

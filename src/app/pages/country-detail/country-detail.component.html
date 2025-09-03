@@ -1,0 +1,42 @@
+<div class="country-detail-container" *ngIf="!loading && !error">
+	<div class="country-detail" *ngIf="country$ | async as country">
+		<div class="header">
+			<h1 class="country-name">{{ country.country }}</h1>
+			<button class="back-button" (click)="goBack()">
+				<span class="back-icon">←</span> Back
+			</button>
+		</div>
+
+		<div class="metrics">
+			<div class="metric-card">
+				<div class="metric-label">Number of entries</div>
+				<div class="metric-value">{{ country.participations.length }}</div>
+			</div>
+			<div class="metric-card">
+				<div class="metric-label">Total number medals</div>
+				<div class="metric-value">{{ getTotalMedals(country) }}</div>
+			</div>
+			<div class="metric-card">
+				<div class="metric-label">Total number of athletes</div>
+				<div class="metric-value">{{ getTotalAthletes(country) }}</div>
+			</div>
+		</div>
+
+		<div class="chart-container">
+			<canvasjs-chart [options]="chartOptions" [styles]="{width: '100%', height: '400px'}"></canvasjs-chart>
+		</div>
+	</div>
+</div>
+
+<div class="loading" *ngIf="loading">
+	<div class="loading-spinner"></div>
+	<p>Loading country data...</p>
+</div>
+
+<div class="error" *ngIf="error">
+	<h2>Country not found</h2>
+	<p>The requested country could not be found.</p>
+	<button class="back-button" (click)="goBack()">
+		<span class="back-icon">←</span> Back to Dashboard
+	</button>
+</div>
